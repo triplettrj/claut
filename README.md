@@ -5,9 +5,7 @@
 <p align="center"><b>Claude on your Apple Watch.</b><br>Ask out loud, put your wrist down, and get a tap when the answer is ready.</p>
 
 <p align="center">
-  <img src="docs/screenshots/watch-thread.png" width="200" alt="A question and answer on Apple Watch">
-  &nbsp;&nbsp;
-  <img src="docs/screenshots/iphone-thread.png" width="240" alt="The same conversation on iPhone">
+  <img src="docs/screenshots/iphone-thread.png" width="240" alt="A question and its answer in Claut on iPhone">
 </p>
 
 - **Ask and walk away.** Your iPhone keeps the request going in the background and your watch taps you when Claude answers.

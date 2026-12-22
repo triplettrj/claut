@@ -5,6 +5,7 @@
 <p align="center"><b>Claude on your Apple Watch.</b><br>Ask out loud, put your wrist down, and get a tap when the answer is ready.</p>
 
 <p align="center">
+  <img src="docs/screenshots/watch-thread.png" width="200" alt="The same answer in Claut on Apple Watch">
   <img src="docs/screenshots/iphone-thread.png" width="240" alt="A question and its answer in Claut on iPhone">
 </p>
 

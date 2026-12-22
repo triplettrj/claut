@@ -18,6 +18,13 @@ final class WatchModel: NSObject, ObservableObject, WCSessionDelegate {
     var messages: [ChatMessage] { synced + outgoing }
 
     func activate() {
+        #if DEBUG
+        // Screenshots without an iPhone: launch with `-sampleThread <base64 ThreadSnapshot JSON>`.
+        if let sample = UserDefaults.standard.string(forKey: "sampleThread").flatMap({ Data(base64Encoded: $0) }) {
+            apply(try? JSONDecoder().decode(ThreadSnapshot.self, from: sample))
+            return
+        }
+        #endif
         WCSession.default.delegate = self
         WCSession.default.activate()
     }

@@ -22,6 +22,7 @@ If signing fails because the bundle ID is taken, change `BUNDLE_PREFIX`.
 
 - Test: `xcodebuild -project Claut.xcodeproj -scheme Claut -destination 'platform=iOS Simulator,name=<an installed iPhone>' test`
 - Debug builds accept `-apiBase http://127.0.0.1:8787 -testKey <key>` as launch arguments, to run against a stand-in server.
+- Debug watch builds accept `-sampleThread <base64 ThreadSnapshot JSON>`, for screenshots without an iPhone.
 - `APP_NAME` in `Config/Base.xcconfig` is the visible name. Use `appName` in code, never the literal.
 - Within one turn, Claude's content goes back exactly as received, alongside the same system prompt and tools. Between turns only plain text goes back. See `Turn.swift`.
 - Look up model IDs and API versions in https://platform.claude.com/docs before changing them.

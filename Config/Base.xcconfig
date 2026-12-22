@@ -1,0 +1,8 @@
+// Shared settings. Put your own team and bundle prefix in Local.xcconfig (not committed).
+DEVELOPMENT_TEAM =
+BUNDLE_PREFIX = com.example
+#include? "Local.xcconfig"
+
+APP_BUNDLE_ID = $(BUNDLE_PREFIX).wristhand
+// The name people see. Change it here to rename the app; the bundle ID stays the same.
+APP_NAME = Claut

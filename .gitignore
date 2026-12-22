@@ -1,0 +1,10 @@
+.DS_Store
+xcuserdata/
+DerivedData/
+build/
+*.xcarchive
+*.ipa
+# Your own signing team and bundle prefix. Copy Config/Local.xcconfig.example.
+Config/Local.xcconfig
+.env
+*.p8

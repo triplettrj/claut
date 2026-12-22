@@ -5,8 +5,9 @@ import SwiftUI
 struct TalkView: View {
     enum Phase { case ready, waiting, speaking }
 
+    let onEnd: () -> Void
+
     @EnvironmentObject private var model: WatchModel
-    @Environment(\.dismiss) private var dismiss
     @StateObject private var voice = Voice()
     @State private var phase = Phase.ready
     @State private var questionID: String?
@@ -15,6 +16,10 @@ struct TalkView: View {
     private var currentAnswer: String? { questionID.flatMap(model.answer(to:)) }
 
     var body: some View {
+        NavigationStack { content }
+    }
+
+    private var content: some View {
         ScrollView {
             VStack(spacing: 10) {
                 switch phase {
@@ -59,7 +64,7 @@ struct TalkView: View {
 
     private func end() {
         voice.cancel()
-        dismiss()
+        onEnd()
     }
 }
 

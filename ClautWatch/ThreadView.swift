@@ -5,6 +5,15 @@ struct ThreadView: View {
     @State private var isTalking = false
 
     var body: some View {
+        // Swapped in place: dictation can't open on top of a cover.
+        Group {
+            if isTalking { TalkView { isTalking = false } } else { conversation }
+        }
+        .onChange(of: model.route) { _, route in follow(route) }
+        .onAppear { follow(model.route) }
+    }
+
+    private var conversation: some View {
         NavigationStack {
             Group {
                 if !model.isSetUp {
@@ -25,9 +34,6 @@ struct ThreadView: View {
                     }
                 }
             }
-            .fullScreenCover(isPresented: $isTalking) { TalkView() }
-            .onChange(of: model.route) { _, route in follow(route) }
-            .onAppear { follow(model.route) }
         }
     }
 
@@ -56,7 +62,9 @@ struct ThreadView: View {
             switch route {
             case .open: break
             case .talk: isTalking = true
-            case .dictate: dictate()
+            case .dictate:
+                isTalking = false
+                dictate()
             }
         }
     }

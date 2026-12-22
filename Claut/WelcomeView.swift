@@ -17,10 +17,10 @@ struct WelcomeView: View {
                         Text("Where your messages go").font(.headline)
                         Text("\(appName) uses Claude, an AI model made by Anthropic. To answer you, this app sends Anthropic:")
                         VStack(alignment: .leading, spacing: 6) {
-                            Text("•  what you type or dictate, and recent messages")
-                            Text("•  anything you write under About You")
-                            Text("•  your time zone and the current time")
-                            Text("•  details of services you choose to connect")
+                            bullet("what you type or dictate, and recent messages")
+                            bullet("anything you write under About You")
+                            bullet("your time zone and the current time")
+                            bullet("details of services you choose to connect")
                         }
                         Text("They go straight from your iPhone to Anthropic. The developer of \(appName) never receives them.")
                         SwiftUI.Link("Anthropic's privacy policy", destination: URL(string: "https://www.anthropic.com/legal/privacy")!)
@@ -43,6 +43,13 @@ struct WelcomeView: View {
                 .padding(.horizontal, 24).padding(.vertical, 12)
                 .background(.bar)
             }
+        }
+    }
+
+    private func bullet(_ text: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Text("•").accessibilityHidden(true)
+            Text(text)
         }
     }
 }

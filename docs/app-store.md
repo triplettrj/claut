@@ -4,6 +4,8 @@
 **Subtitle:** Ask an AI from your wrist
 **Category:** Productivity
 **Price:** Free
+**Countries:** all except mainland China, which requires government filings for AI apps
+**Age rating:** 18+. Anthropic's usage policy sets extra requirements for apps that serve minors, and Claut doesn't implement them.
 **Privacy policy:** https://github.com/triplettrj/claut/blob/main/PRIVACY.md
 **Support:** https://github.com/triplettrj/claut/issues
 **Keywords:** assistant,watch,voice,dictate,complication,reminder,chat,hands-free,wrist,ask
@@ -33,4 +35,4 @@ To test: agree on the first screen, enter the key, and ask a question on iPhone.
 
 ## App privacy answers
 
-The developer receives nothing. Messages go to Anthropic under the user's own API account. Review Apple's definition of "collect", which includes third-party partners, before choosing Data Not Collected.
+Other User Content: collected, linked to the user, used for app functionality, not used for tracking. The developer receives nothing, but messages go to Anthropic under the user's own API account, and Apple counts data that third-party partners keep.
